@@ -32,6 +32,21 @@ The Test Kit is optional and intended for testing.
 
 Fire-starting success chances, duration, experience, and other game mechanics remain unchanged.
 
+## Why These Priorities?
+
+- **Burning Torch.** Use a torch that's already lit and save a match.
+- **Magnifying Lens.** When there's enough direct sunlight, the lens starts a fire without using up a finite starter.
+- **Matches before Firestriker.** Use available matches first so the Firestriker lasts longer.
+- **Birch Bark.** Use other tinder first to keep birch bark available for brewing Birch Bark Tea.
+- **Fully read research books.** Finished books are easy to forget in your pack. Once their research is complete, they can serve as fuel.
+- **Unread and partially read research books.** Skip them during automatic selection to preserve the skill gains they still offer.
+- **Fuel priorities.** After books, favor easy-to-find fuel such as sticks and reclaimed wood, keeping more valuable firewood for later.
+- **No accelerant by default.** Leave the slot empty so valuable accelerants are used only when you choose them.
+
+The goal is to cut unnecessary clicks, save supplies, and keep every choice in the player's hands.
+
+
+
 ## Requirements and compatibility
 
 | Requirement | Tested configuration |
