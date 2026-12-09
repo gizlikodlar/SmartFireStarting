@@ -1,0 +1,55 @@
+# Smart Fire Starting
+
+[![Version 1.0.0](docs/badges/version.svg)](https://github.com/gizlikodlar/SmartFireStarting/releases/tag/v1.0.0)
+![The Long Dark 2.61](docs/badges/game.svg)
+[![MelonLoader 0.7.2](docs/badges/melonloader.svg)](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2)
+[![Free Personal Use](docs/badges/license.svg)](LICENSE)
+
+Smart Fire Starting selects usable default materials when you open the fire-starting screen in The Long Dark. You can change each selection manually. Opening the screen again reapplies the priorities.
+
+**[Download Latest Release](https://github.com/gizlikodlar/SmartFireStarting/releases/latest)**
+
+## Automatic selection priorities
+
+| Priority | Fire starter | Tinder | Fuel |
+| ---: | --- | --- | --- |
+| 1 | Burning Torch | Tinder Plug | Fully read research book |
+| 2 | Magnifying Lens, when usable in the current light and location | Newsprint | Ordinary book |
+| 3 | Wooden Matches | Newsprint Roll | Stick |
+| 4 | Cardboard Matches | Cat Tail Head | Reclaimed Wood |
+| 5 | Firestriker | Birch Bark | Cedar Firewood |
+| 6 | | | Fir Firewood |
+
+| Selection | Rule |
+| --- | --- |
+| Tinder | Defaults to None when tinder is optional, starting at Fire Starting level 3. |
+| Accelerant | Always defaults to None. You can select an accelerant manually. |
+| Research books | **Unread and partially read research books are never selected automatically.** |
+
+Fire-starting success chances, duration, experience, and other game mechanics remain unchanged.
+
+## Requirements and compatibility
+
+| Requirement | Tested configuration |
+| --- | --- |
+| The Long Dark | 2.61 on Steam for Windows |
+| Mod loader | [MelonLoader 0.7.2](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2) |
+| DLC and additional mods | None required |
+
+## Installation
+
+1. Install [MelonLoader 0.7.2](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2) for The Long Dark. Launch the game once to create the `Mods` folder, then close it.
+2. Download `SmartFireStarting.dll` from the [latest release](https://github.com/gizlikodlar/SmartFireStarting/releases/latest).
+3. Copy the DLL to the game's `Mods` folder and launch the game.
+
+To uninstall, close the game and remove `SmartFireStarting.dll` from `Mods`.
+
+## Building from source
+
+Run `Build.ps1 -Compiler <path-to-Roslyn-csc.dll>` with a compatible .NET 6 runtime and the game's MelonLoader interop assemblies. The output is written to `dist`.
+
+## Feedback and license
+
+Report bugs or suggest improvements in [GitHub Issues](https://github.com/gizlikodlar/SmartFireStarting/issues). Include your game version, MelonLoader version, and relevant log output when reporting a bug.
+
+The mod is free for personal use under the terms of the [LICENSE](LICENSE). See the [CHANGELOG](CHANGELOG.md) for release history.

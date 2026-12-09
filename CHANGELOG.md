@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.0.0
+
+- Select fire starters, tinder, and fuel by priority when the fire-starting screen opens.
+- Use the game's sunlight and tinder requirements to choose usable defaults.
+- Keep unread and partially read research books out of automatic fuel selection.
+- Default accelerant to None and preserve manual selections when the open screen refreshes.
+- Verified in Survival on The Long Dark 2.61 for Steam Windows with MelonLoader 0.7.2.
