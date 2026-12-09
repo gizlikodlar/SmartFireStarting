@@ -6,8 +6,6 @@
 [![Stars](https://img.shields.io/github/stars/gizlikodlar/SmartFireStarting.svg?style=flat&label=Stars&labelColor=41454a&color=925c00)](https://github.com/gizlikodlar/SmartFireStarting/stargazers)
 [![Watchers](https://img.shields.io/github/watchers/gizlikodlar/SmartFireStarting.svg?style=flat&label=Watchers&labelColor=41454a&color=6741a6)](https://github.com/gizlikodlar/SmartFireStarting/watchers)
 
-[![Free Personal Use](docs/badges/license.svg)](LICENSE)
-
 Smart Fire Starting selects usable default materials when you open the fire-starting screen in The Long Dark. You can change each selection manually. Opening the screen again reapplies the priorities.
 
 [![Download Mod](docs/badges/download-mod.svg)](https://github.com/gizlikodlar/SmartFireStarting/releases/latest)
