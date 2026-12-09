@@ -6,11 +6,7 @@
 [![Stars](https://img.shields.io/github/stars/gizlikodlar/SmartFireStarting.svg?style=flat&label=Stars&labelColor=41454a&color=925c00)](https://github.com/gizlikodlar/SmartFireStarting/stargazers)
 [![Watchers](https://img.shields.io/github/watchers/gizlikodlar/SmartFireStarting.svg?style=flat&label=Watchers&labelColor=41454a&color=6741a6)](https://github.com/gizlikodlar/SmartFireStarting/watchers)
 
-![The Long Dark 2.61](docs/badges/game.svg)
-[![MelonLoader 0.7.2](docs/badges/melonloader.svg)](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2)
 [![Free Personal Use](docs/badges/license.svg)](LICENSE)
-
-If you enjoy this mod, consider giving it a ⭐ on GitHub. Watch the repository to get notified about new releases!
 
 Smart Fire Starting selects usable default materials when you open the fire-starting screen in The Long Dark. You can change each selection manually. Opening the screen again reapplies the priorities.
 
@@ -53,8 +49,6 @@ Fire-starting success chances, duration, experience, and other game mechanics re
 - **No accelerant by default.** Leave the slot empty so valuable accelerants are used only when you choose them.
 
 The goal is to cut unnecessary clicks, save supplies, and keep every choice in the player's hands.
-
-
 
 ## Requirements and compatibility
 
