@@ -44,6 +44,16 @@ Fire-starting success chances, duration, experience, and other game mechanics re
 
 To uninstall, close the game and remove `SmartFireStarting.dll` from `Mods`.
 
+## Optional Test Kit
+
+This separate tool adds fire-starting supplies for testing selection priorities. Normal gameplay only requires the main Smart Fire Starting DLL.
+
+1. Install [DeveloperConsole 1.8.8](https://github.com/DigitalzombieTLD/TLD-Developer-Console/releases/tag/v1.8.8) for F1 console access and its dependency [ModSettings 2.2.6](https://github.com/DigitalzombieTLD/ModSettings/releases/tag/v2.2.6).
+2. Download `SmartFireTestKit.dll` from the [Optional Test Kit pre-release](https://github.com/gizlikodlar/SmartFireStarting/releases/tag/testkit-v1.0.0) and place it in the game's `Mods` folder.
+3. Load a save, open the console with F1, and enter `smartfire_testkit`. The command adds starters, tinder, fuel, accelerants, and fully read, partially read, and unread research books. Equip and light one of the supplied torches to test burning-torch priority.
+
+To uninstall the kit, close the game and remove `SmartFireTestKit.dll` from `Mods`.
+
 ## Building from source
 
 Run `Build.ps1 -Compiler <path-to-Roslyn-csc.dll>` with a compatible .NET 6 runtime and the game's MelonLoader interop assemblies. The output is written to `dist`.
