@@ -15,14 +15,16 @@ The Test Kit is optional and intended for testing.
 
 ## Automatic selection priorities
 
-| Priority | Fire starter | Tinder | Fuel |
+| ![Priority](docs/badges/priority.svg) | ![Fire Starter](docs/badges/fire-starter.svg) | ![Tinder](docs/badges/tinder.svg) | ![Fuel](docs/badges/fuel.svg) |
 | ---: | --- | --- | --- |
 | 1 | Burning Torch | Tinder Plug | Fully read research book |
-| 2 | Magnifying Lens, when usable in the current light and location | Newsprint | Ordinary book |
+| 2 | Magnifying Lens | Newsprint | Ordinary book |
 | 3 | Wooden Matches | Newsprint Roll | Stick |
 | 4 | Cardboard Matches | Cat Tail Head | Reclaimed Wood |
 | 5 | Firestriker | Birch Bark | Cedar Firewood |
 | 6 | | | Fir Firewood |
+
+**Magnifying Lens** is selected only when there is enough direct sunlight at the current location.
 
 | Selection | Rule |
 | --- | --- |
