@@ -5,6 +5,13 @@
 [![MelonLoader 0.7.2](docs/badges/melonloader.svg)](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2)
 [![Free Personal Use](docs/badges/license.svg)](LICENSE)
 
+[![Total Downloads](https://img.shields.io/github/downloads/gizlikodlar/SmartFireStarting/SmartFireStarting.dll.svg?style=flat&label=Total%20Downloads&labelColor=41454a&color=18743a&displayAssetName=false)](https://github.com/gizlikodlar/SmartFireStarting/releases)
+[![Latest Downloads](https://img.shields.io/github/downloads/gizlikodlar/SmartFireStarting/latest/SmartFireStarting.dll.svg?style=flat&label=Latest%20Downloads&labelColor=41454a&color=28679b&displayAssetName=false)](https://github.com/gizlikodlar/SmartFireStarting/releases/latest)
+[![Stars](https://img.shields.io/github/stars/gizlikodlar/SmartFireStarting.svg?style=flat&label=Stars&labelColor=41454a&color=925c00)](https://github.com/gizlikodlar/SmartFireStarting/stargazers)
+[![Watchers](https://img.shields.io/github/watchers/gizlikodlar/SmartFireStarting.svg?style=flat&label=Watchers&labelColor=41454a&color=6741a6)](https://github.com/gizlikodlar/SmartFireStarting/watchers)
+
+If you enjoy this mod, consider giving it a ⭐ on GitHub. Watch the repository to get notified about new releases!
+
 Smart Fire Starting selects usable default materials when you open the fire-starting screen in The Long Dark. You can change each selection manually. Opening the screen again reapplies the priorities.
 
 [![Download Mod](docs/badges/download-mod.svg)](https://github.com/gizlikodlar/SmartFireStarting/releases/latest)
