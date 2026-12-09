@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Guard all four fire-starting material categories against missing lists, empty lists, and invalid indices.
+- Preserve valid manual choices and reapply the existing priority rules when a selected item is no longer available.
+- Reuse the native None option and leave truly empty carousels to the game.
+
 ## 1.0.1
 
 - Apply the existing priorities through the shared fire-starting panel when it opens and rebuilds its material lists.
