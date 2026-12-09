@@ -7,7 +7,11 @@
 
 Smart Fire Starting selects usable default materials when you open the fire-starting screen in The Long Dark. You can change each selection manually. Opening the screen again reapplies the priorities.
 
-**[Download Latest Release](https://github.com/gizlikodlar/SmartFireStarting/releases/latest)**
+[![Download Mod](docs/badges/download-mod.svg)](https://github.com/gizlikodlar/SmartFireStarting/releases/latest)
+[![Optional Test Kit](docs/badges/optional-test-kit.svg)](https://github.com/gizlikodlar/SmartFireStarting/releases/tag/testkit-v1.0.0)
+[![All Releases](docs/badges/all-releases.svg)](https://github.com/gizlikodlar/SmartFireStarting/releases)
+
+The Test Kit is optional and intended for testing.
 
 ## Automatic selection priorities
 
