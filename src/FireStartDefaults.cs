@@ -3,7 +3,7 @@ using Il2Cpp;
 using MelonLoader;
 using GearList = Il2CppSystem.Collections.Generic.List<Il2Cpp.GearItem>;
 
-[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.0.0", "gizlikodlar")]
+[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.0.1", "gizlikodlar")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 
 namespace SmartFireStarting
@@ -13,7 +13,6 @@ namespace SmartFireStarting
         public override void OnInitializeMelon() => HarmonyInstance.PatchAll(typeof(SmartFireMod).Assembly);
     }
 
-    [HarmonyPatch(typeof(Panel_FireStart), nameof(Panel_FireStart.Enable), new[] { typeof(bool) })]
     internal static class FireStartDefaults
     {
         private sealed class Selection
@@ -24,27 +23,47 @@ namespace SmartFireStarting
             internal GearItem Accelerant;
         }
 
-        private static void Prefix(Panel_FireStart __instance, bool __0, out Selection __state)
+        [HarmonyPatch(typeof(Panel_FireStart), nameof(Panel_FireStart.Enable), new[] { typeof(bool) })]
+        private static class OpenPanel
         {
-            __state = __0 && __instance.IsEnabled()
-                ? new Selection
-                {
-                    Starter = AtIndex(__instance.m_StarterList, __instance.m_SelectedStarterIndex),
-                    Tinder = AtIndex(__instance.m_TinderList, __instance.m_SelectedTinderIndex),
-                    Fuel = AtIndex(__instance.m_FuelList, __instance.m_SelectedFuelIndex),
-                    Accelerant = AtIndex(__instance.m_AccelerantList, __instance.m_SelectedAccelerantIndex)
-                }
-                : null;
+            private static void Prefix(Panel_FireStart __instance, bool __0, out Selection __state) =>
+                __state = __0 && __instance.IsEnabled() ? GetSelection(__instance) : null;
+
+            private static void Postfix(Panel_FireStart __instance, bool __0, Selection __state)
+            {
+                if (__0 && __instance.IsEnabled()) SetSelection(__instance, __state);
+            }
         }
 
-        private static void Postfix(Panel_FireStart __instance, bool __0, Selection __state)
+        [HarmonyPatch(typeof(Panel_FireStart), nameof(Panel_FireStart.Refresh))]
+        private static class RebuildPanel
         {
-            if (!__0 || !__instance.IsEnabled()) return;
+            private static void Prefix(Panel_FireStart __instance, out Selection __state) =>
+                __state = __instance.IsEnabled() && __instance.m_FramesSinceEnabled > 0
+                    ? GetSelection(__instance) : null;
 
-            var panel = __instance;
-            if (__state == null)
+            private static void Postfix(Panel_FireStart __instance, Selection __state)
             {
-                panel.m_SelectedStarterIndex = BestIndex(panel, panel.m_StarterList, FireStartMaterialType.FireStarter);
+                if (__instance.IsEnabled()) SetSelection(__instance, __state);
+            }
+        }
+
+        private static Selection GetSelection(Panel_FireStart panel)
+        {
+            return new Selection
+            {
+                Starter = AtIndex(panel.m_StarterList, panel.m_SelectedStarterIndex),
+                Tinder = AtIndex(panel.m_TinderList, panel.m_SelectedTinderIndex),
+                Fuel = AtIndex(panel.m_FuelList, panel.m_SelectedFuelIndex),
+                Accelerant = AtIndex(panel.m_AccelerantList, panel.m_SelectedAccelerantIndex)
+            };
+        }
+
+        private static void SetSelection(Panel_FireStart panel, Selection previous)
+        {
+            if (previous == null)
+            {
+                panel.m_SelectedStarterIndex = BestStarterIndex(panel);
                 var fireSkill = GameManager.GetSkillFireStarting();
                 panel.m_SelectedTinderIndex = fireSkill && !fireSkill.TinderRequired()
                     ? EmptyIndex(panel.m_TinderList)
@@ -55,10 +74,10 @@ namespace SmartFireStarting
             else
             {
                 // The game can rebuild its carousels on a redundant Enable call.
-                panel.m_SelectedStarterIndex = RestoreIndex(panel.m_StarterList, __state.Starter, panel.m_SelectedStarterIndex);
-                panel.m_SelectedTinderIndex = RestoreIndex(panel.m_TinderList, __state.Tinder, panel.m_SelectedTinderIndex);
-                panel.m_SelectedFuelIndex = RestoreIndex(panel.m_FuelList, __state.Fuel, panel.m_SelectedFuelIndex);
-                panel.m_SelectedAccelerantIndex = RestoreIndex(panel.m_AccelerantList, __state.Accelerant, panel.m_SelectedAccelerantIndex);
+                panel.m_SelectedStarterIndex = RestoreIndex(panel.m_StarterList, previous.Starter, panel.m_SelectedStarterIndex);
+                panel.m_SelectedTinderIndex = RestoreIndex(panel.m_TinderList, previous.Tinder, panel.m_SelectedTinderIndex);
+                panel.m_SelectedFuelIndex = RestoreIndex(panel.m_FuelList, previous.Fuel, panel.m_SelectedFuelIndex);
+                panel.m_SelectedAccelerantIndex = RestoreIndex(panel.m_AccelerantList, previous.Accelerant, panel.m_SelectedAccelerantIndex);
             }
 
             panel.m_SelectStarter.SetGearItem(panel.GetSelectedFireStarter());
@@ -110,6 +129,23 @@ namespace SmartFireStarting
                 bestRank = rank;
             }
             return best >= 0 ? best : EmptyIndex(items);
+        }
+
+        private static int BestStarterIndex(Panel_FireStart panel)
+        {
+            var items = panel.m_StarterList;
+            var player = GameManager.GetPlayerManagerComponent();
+            var held = player ? player.m_ItemInHands : null;
+            if (held && held.m_TorchItem && held.m_TorchItem.IsBurning() &&
+                held.m_FireStarterItem && !held.IsWornOut() &&
+                Panel_FireStart.FilterItem(held, FireStartMaterialType.FireStarter))
+            {
+                for (int i = 0; i < items.Count; i++)
+                    if (items[i] == held) return i;
+                items.Add(held);
+                return items.Count - 1;
+            }
+            return BestIndex(panel, items, FireStartMaterialType.FireStarter);
         }
 
         private static int StarterRank(Panel_FireStart panel, GearItem item)

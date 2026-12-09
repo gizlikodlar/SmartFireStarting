@@ -1,6 +1,6 @@
 # Smart Fire Starting
 
-[![Version 1.0.0](docs/badges/version.svg)](https://github.com/gizlikodlar/SmartFireStarting/releases/tag/v1.0.0)
+[![Version 1.0.1](docs/badges/version.svg)](https://github.com/gizlikodlar/SmartFireStarting/releases/tag/v1.0.1)
 ![The Long Dark 2.61](docs/badges/game.svg)
 [![MelonLoader 0.7.2](docs/badges/melonloader.svg)](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2)
 [![Free Personal Use](docs/badges/license.svg)](LICENSE)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Apply the existing priorities through the shared fire-starting panel when it opens and rebuilds its material lists.
+- Prefer the usable burning torch in the player's hands.
+- Preserve available manual starter, tinder, fuel, and accelerant selections during panel refreshes.
+
 ## 1.0.0
 
 - Select fire starters, tinder, and fuel by priority when the fire-starting screen opens.
