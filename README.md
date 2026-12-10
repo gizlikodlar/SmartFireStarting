@@ -39,7 +39,7 @@ Fire-starting success chances, duration, experience, and other game mechanics re
 
 ## Priority Editor
 
-Install [ModSettings 2.2.6](https://github.com/DigitalzombieTLD/ModSettings/releases/tag/v2.2.6) to use the editor. Without ModSettings, Smart Fire Starting uses the defaults shown above.
+**ModSettings is optional.** Smart Fire Starting works with its default priorities and exclusions without it. Install [ModSettings 2.2.6](https://github.com/DigitalzombieTLD/ModSettings/releases/tag/v2.2.6) only if you want to customize your settings in the Priority Editor.
 
 ![Smart Fire Starting Priority Editor showing research book status in Survival](docs/images/priority-editor.jpg)
 
@@ -51,6 +51,8 @@ Install [ModSettings 2.2.6](https://github.com/DigitalzombieTLD/ModSettings/rele
 | 2. Open **Mod Settings** and select **Smart Fire Starting**. | 2. Open **Mod Settings** and select **Smart Fire Starting**. |
 | 3. Click **Open Editor**. | 3. Click **Open Editor**. |
 
+![Smart Fire Starting selected in Mod Settings with the Open Editor button visible](docs/images/open-editor.jpg)
+
 ### Set priorities and exclusions
 
 - Click the **up arrow** to move an item one position higher, or the **down arrow** to move it one position lower. Each list is read from top to bottom. The first usable item that is included is selected when the fire panel opens.
@@ -60,6 +62,8 @@ Install [ModSettings 2.2.6](https://github.com/DigitalzombieTLD/ModSettings/rele
 - A **Torch** in the Fuel list is considered only when the game lists it as usable fuel. **Burning Torch** remains a separate Fire Starter entry.
 
 ### Save or discard your changes
+
+**Changes take effect in the same Survival session.** Click **Confirm**, return to your game, and open the fire-starting panel to use your new settings. No restart or trip to the main menu is needed.
 
 | Button | What it does |
 | --- | --- |
