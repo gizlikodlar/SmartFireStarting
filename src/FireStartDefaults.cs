@@ -3,18 +3,47 @@ using Il2Cpp;
 using MelonLoader;
 using GearList = Il2CppSystem.Collections.Generic.List<Il2Cpp.GearItem>;
 
-[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.0.2", "gizlikodlar")]
+[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.1.0", "gizlikodlar")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
+[assembly: MelonOptionalDependencies("ModSettings")]
+[assembly: HarmonyDontPatchAll]
 
 namespace SmartFireStarting
 {
     public sealed class SmartFireMod : MelonMod
     {
-        public override void OnInitializeMelon() => HarmonyInstance.PatchAll(typeof(SmartFireMod).Assembly);
+        public override void OnInitializeMelon()
+        {
+            FireStartDefaults.Install(HarmonyInstance);
+            foreach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies())
+            {
+                if (assembly.GetName().Name != "ModSettings") continue;
+                try { RegisterSettings(); }
+                catch (System.Exception error) { LoggerInstance.Warning($"ModSettings registration failed: {error.Message}"); }
+                break;
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void RegisterSettings() => DrawSettings = PrioritySettings.Register();
+
+        private static System.Action DrawSettings;
+
+        public override void OnGUI() => DrawSettings?.Invoke();
     }
 
     internal static class FireStartDefaults
     {
+        private static Priorities active = Priorities.Default;
+        private static bool opening;
+
+        internal static void Install(HarmonyLib.Harmony harmony)
+        {
+            harmony.CreateClassProcessor(typeof(StartFire)).Patch();
+            harmony.CreateClassProcessor(typeof(OpenPanel)).Patch();
+            harmony.CreateClassProcessor(typeof(RebuildPanel)).Patch();
+        }
+
         private sealed class Selection
         {
             internal Choice Starter;
@@ -23,15 +52,30 @@ namespace SmartFireStarting
             internal Choice Accelerant;
         }
 
+        [HarmonyPatch(typeof(Panel_FireStart), nameof(Panel_FireStart.ShowStartFire), new[] { typeof(float), typeof(Il2CppSystem.Action) })]
+        private static class StartFire
+        {
+            private static void Prefix() => opening = true;
+
+            private static void Postfix(Panel_FireStart __instance)
+            {
+                if (!opening || !__instance.IsEnabled()) return;
+                ActivatePriorities();
+                SetSelection(__instance, null);
+            }
+        }
+
         [HarmonyPatch(typeof(Panel_FireStart), nameof(Panel_FireStart.Enable), new[] { typeof(bool) })]
         private static class OpenPanel
         {
             private static void Prefix(Panel_FireStart __instance, bool __0, out Selection __state) =>
-                __state = __0 && __instance.IsEnabled() ? GetSelection(__instance) : null;
+                __state = __0 && !opening && __instance.IsEnabled() ? GetSelection(__instance) : null;
 
             private static void Postfix(Panel_FireStart __instance, bool __0, Selection __state)
             {
-                if (__0 && __instance.IsEnabled()) SetSelection(__instance, __state);
+                if (!__0 || !__instance.IsEnabled()) return;
+                if (__state == null) ActivatePriorities();
+                SetSelection(__instance, __state);
             }
         }
 
@@ -39,13 +83,21 @@ namespace SmartFireStarting
         private static class RebuildPanel
         {
             private static void Prefix(Panel_FireStart __instance, out Selection __state) =>
-                __state = __instance.IsEnabled() && __instance.m_FramesSinceEnabled > 0
+                __state = !opening && __instance.IsEnabled() && __instance.m_FramesSinceEnabled > 0
                     ? GetSelection(__instance) : null;
 
             private static void Postfix(Panel_FireStart __instance, Selection __state)
             {
-                if (__instance.IsEnabled()) SetSelection(__instance, __state);
+                if (!__instance.IsEnabled()) return;
+                if (opening) ActivatePriorities();
+                SetSelection(__instance, __state);
             }
+        }
+
+        private static void ActivatePriorities()
+        {
+            active = Priorities.Confirmed;
+            opening = false;
         }
 
         private static Selection GetSelection(Panel_FireStart panel)
@@ -81,7 +133,8 @@ namespace SmartFireStarting
                     ? EmptyIndex(tinder)
                     : BestIndex(panel, tinder, FireStartMaterialType.Tinder));
             int fuelIndex = Resolve(fuel, previous?.Fuel ?? default, () => BestIndex(panel, fuel, FireStartMaterialType.FuelSource));
-            int accelerantIndex = Resolve(accelerant, previous?.Accelerant ?? default, () => EmptyIndex(accelerant));
+            int accelerantIndex = Resolve(accelerant, previous?.Accelerant ?? default, () =>
+                BestIndex(panel, accelerant, FireStartMaterialType.Accelerant));
 
             if (starterIndex >= 0 && starterRow)
             {
@@ -149,9 +202,10 @@ namespace SmartFireStarting
 
                 int rank = type switch
                 {
-                    FireStartMaterialType.FireStarter => StarterRank(panel, item),
-                    FireStartMaterialType.Tinder => TinderRank(item.name),
-                    _ => FuelRank(item)
+                    FireStartMaterialType.FireStarter => Priorities.Rank(active.Starters, StarterRank(panel, item)),
+                    FireStartMaterialType.Tinder => TinderPriority(item.name),
+                    FireStartMaterialType.FuelSource => FuelPriority(item),
+                    _ => AccelerantPriority(panel, item)
                 };
                 if (rank >= bestRank) continue;
                 best = i;
@@ -165,16 +219,22 @@ namespace SmartFireStarting
             var items = panel.m_StarterList;
             var player = GameManager.GetPlayerManagerComponent();
             var held = player ? player.m_ItemInHands : null;
-            if (held && held.m_TorchItem && held.m_TorchItem.IsBurning() &&
-                held.m_FireStarterItem && !held.IsWornOut() &&
-                Panel_FireStart.FilterItem(held, FireStartMaterialType.FireStarter))
+            if (!held || !held.m_TorchItem || !held.m_TorchItem.IsBurning() ||
+                !held.m_FireStarterItem || held.IsWornOut() ||
+                !Panel_FireStart.FilterItem(held, FireStartMaterialType.FireStarter))
+                return BestIndex(panel, items, FireStartMaterialType.FireStarter);
+
+            int heldIndex = -1;
+            for (int i = 0; i < items.Count; i++)
+                if (items[i] == held) { heldIndex = i; break; }
+            if (heldIndex < 0)
             {
-                for (int i = 0; i < items.Count; i++)
-                    if (items[i] == held) return i;
+                heldIndex = items.Count;
                 items.Add(held);
-                return items.Count - 1;
             }
-            return BestIndex(panel, items, FireStartMaterialType.FireStarter);
+            int best = BestIndex(panel, items, FireStartMaterialType.FireStarter);
+            return Priorities.Rank(active.Starters, StarterRank(panel, items[best])) == active.Starters[(int)Starter.BurningTorch]
+                ? heldIndex : best;
         }
 
         private static int StarterRank(Panel_FireStart panel, GearItem item)
@@ -196,6 +256,21 @@ namespace SmartFireStarting
             };
         }
 
+        private static int TinderPriority(string id)
+        {
+            int kind = TinderRank(id);
+            return (active.Excluded & Exclusion.BirchBark) != 0 && kind == (int)Tinder.BirchBark
+                ? int.MaxValue : Priorities.Rank(active.Tinder, kind);
+        }
+
+        private static int AccelerantPriority(Panel_FireStart panel, GearItem item)
+        {
+            int kind = AccelerantRank(panel, item);
+            var exclusion = Priorities.AccelerantExclusion(kind);
+            return exclusion == Exclusion.None || (active.Excluded & exclusion) != 0
+                ? int.MaxValue : Priorities.Rank(active.Accelerants, kind);
+        }
+
         private static int TinderRank(string id) => id switch
         {
             "GEAR_Tinder" => 0,
@@ -205,6 +280,26 @@ namespace SmartFireStarting
             "GEAR_BarkTinder" => 4,
             _ => 5
         };
+
+        private static int AccelerantRank(Panel_FireStart panel, GearItem item)
+        {
+            // The game creates carousel proxies for lantern fuel and gunpowder.
+            if (item == panel.m_KeroseneGearItem) return (int)AccelerantSupply.LampOil;
+            if (item == panel.m_GunpowderGearItem) return (int)AccelerantSupply.Gunpowder;
+            return item.name switch
+            {
+                "GEAR_Accelerant" or "GEAR_AccelerantKerosene" => (int)AccelerantSupply.Accelerant,
+                "GEAR_AccelerantGunpowder" => (int)AccelerantSupply.Gunpowder,
+                _ => 3
+            };
+        }
+
+        private static int FuelPriority(GearItem item)
+        {
+            int kind = FuelRank(item);
+            return kind == (int)Fuel.Torch && (active.Excluded & Exclusion.Torch) != 0
+                ? int.MaxValue : Priorities.Rank(active.Fuel, kind);
+        }
 
         private static int FuelRank(GearItem item)
         {
@@ -217,7 +312,8 @@ namespace SmartFireStarting
                 "GEAR_ReclaimedWoodB" => 3,
                 "GEAR_Softwood" => 4,
                 "GEAR_Hardwood" => 5,
-                _ => 6
+                "GEAR_Torch" => (int)Fuel.Torch,
+                _ => 7
             };
         }
     }

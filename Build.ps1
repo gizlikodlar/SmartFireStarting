@@ -13,8 +13,10 @@ $refs = @(
 ) | ForEach-Object { Join-Path $RuntimeDir $_ }
 $refs += @('MelonLoader.dll', 'Il2CppInterop.Runtime.dll', '0Harmony.dll') |
     ForEach-Object { Join-Path $loader $_ }
-$refs += @('Assembly-CSharp.dll', 'Il2Cppmscorlib.dll', 'UnityEngine.CoreModule.dll') |
+$refs += @('Assembly-CSharp.dll', 'Il2Cppmscorlib.dll', 'UnityEngine.CoreModule.dll', 'UnityEngine.IMGUIModule.dll', 'UnityEngine.TextRenderingModule.dll', 'Unity.Addressables.dll', 'Unity.ResourceManager.dll', 'Il2CppTLD.Addressables.dll') |
     ForEach-Object { Join-Path $interop $_ }
+
+$refs += Join-Path $GameDir 'Mods\ModSettings.dll'
 
 $output = Join-Path $PSScriptRoot 'dist'
 

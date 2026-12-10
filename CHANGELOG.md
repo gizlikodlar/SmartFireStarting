@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Add an optional Priority Editor with reorderable Fire Starter, Tinder, Fuel, and Accelerant lists and in-game access from Survival Options.
+- Add Exclude controls for Birch Bark, Torch fuel, Accelerant, Gunpowder, and Lamp Oil. All five are excluded from automatic selection by default and remain available for manual use.
+- Save changes on Confirm, discard drafts on Cancel, and preview the defaults before saving a reset.
+- Apply confirmed priorities when a fire panel opens. Keep automatic selection available with built-in defaults when ModSettings is absent.
+
 ## 1.0.2
 
 - Guard all four fire-starting material categories against missing lists, empty lists, and invalid indices.
