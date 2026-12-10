@@ -3,7 +3,7 @@ using Il2Cpp;
 using MelonLoader;
 using GearList = Il2CppSystem.Collections.Generic.List<Il2Cpp.GearItem>;
 
-[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.1.1", "gizlikodlar")]
+[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.1.2", "gizlikodlar")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 [assembly: MelonOptionalDependencies("ModSettings")]
 [assembly: HarmonyDontPatchAll]

@@ -57,7 +57,7 @@ Fire-starting success chances, duration, experience, and other game mechanics re
 - Click the **up arrow** to move an item one position higher, or the **down arrow** to move it one position lower. Each list is read from top to bottom. The first usable item that is included is selected when the fire panel opens.
 - Check **Exclude** to skip an item during automatic selection. You can still choose it manually in the fire panel if the game allows it. For example, leave Birch Bark excluded to save it for tea, or choose it manually when you need tinder.
 - **Excluded by default** are Birch Bark, Torch fuel, unread or partially read research books, Accelerant, Gunpowder, and Lamp Oil. When all accelerants are excluded, the panel selects **None**. Clear Exclude beside Lamp Oil if you want the mod to consider it automatically.
-- The green **Fully Read** label identifies research books whose reading is complete. The orange **Unread / Partially Read** label covers books with reading left. Clear Exclude on that row if you want those books eligible for automatic fuel selection. Ordinary books have their own row.
+- The green **Fully Read** label identifies research books whose reading is complete. The orange **Unread / Partially Read** label covers books with reading left. Clear Exclude on that row if you want those books eligible for automatic fuel selection. You can also check Exclude on the Fully Read row to skip finished research books during automatic selection. Both groups remain available for manual selection. Ordinary books have their own row.
 - A **Torch** in the Fuel list is considered only when the game lists it as usable fuel. **Burning Torch** remains a separate Fire Starter entry.
 
 ### Save or discard your changes

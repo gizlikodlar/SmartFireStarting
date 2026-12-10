@@ -44,6 +44,8 @@ namespace SmartFireStarting
 
         [Name("Reset")] public ResetMode Reset = ResetMode.KeepCurrent;
 
+        [Name("ExcludeFullyReadResearchBook")] public bool ExcludeFullyReadResearchBook = false;
+
         private static readonly FieldInfo[] Starters = Slots("Starter", 5);
         private static readonly FieldInfo[] Tinders = Slots("Tinder", 5);
         private static readonly FieldInfo[] Fuels = Slots("Fuel", 8);
@@ -71,6 +73,7 @@ namespace SmartFireStarting
             settings.SetFieldVisible(nameof(ExcludeLampOil), false);
             settings.SetFieldVisible(nameof(ExcludeTorch), false);
             settings.SetFieldVisible(nameof(ExcludeUnfinishedResearchBook), false);
+            settings.SetFieldVisible(nameof(ExcludeFullyReadResearchBook), false);
             settings.AddToModSettings("Smart Fire Starting");
             return settings.Draw;
         }
@@ -158,7 +161,8 @@ namespace SmartFireStarting
             (ExcludeGunpowder ? Exclusion.Gunpowder : Exclusion.None) |
             (ExcludeLampOil ? Exclusion.LampOil : Exclusion.None) |
             (ExcludeTorch ? Exclusion.Torch : Exclusion.None) |
-            (ExcludeUnfinishedResearchBook ? Exclusion.UnfinishedResearchBook : Exclusion.None);
+            (ExcludeUnfinishedResearchBook ? Exclusion.UnfinishedResearchBook : Exclusion.None) |
+            (ExcludeFullyReadResearchBook ? Exclusion.FullyReadResearchBook : Exclusion.None);
 
         private void WriteExclusions(Exclusion exclusions)
         {
@@ -168,6 +172,7 @@ namespace SmartFireStarting
             ExcludeLampOil = (exclusions & Exclusion.LampOil) != 0;
             ExcludeTorch = (exclusions & Exclusion.Torch) != 0;
             ExcludeUnfinishedResearchBook = (exclusions & Exclusion.UnfinishedResearchBook) != 0;
+            ExcludeFullyReadResearchBook = (exclusions & Exclusion.FullyReadResearchBook) != 0;
         }
 
         private void WriteOrder<T>(FieldInfo[] slots, T[] order)

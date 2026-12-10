@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Add an optional Exclude checkbox for fully read research books. It starts unchecked, and manual selection remains available when checked.
+
 ## 1.1.1
 
 - Add green Fully Read and orange Unread / Partially Read labels to the Research Book entries in the Fuel editor.
