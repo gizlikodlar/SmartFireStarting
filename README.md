@@ -31,6 +31,7 @@ The Test Kit is optional and intended for testing.
 
 | Selection | Rule |
 | --- | --- |
+| Magnifying Lens | Automatically selected only when there is sufficient direct sunlight and the current location allows its use. Skipped at night, indoors, or when weather conditions prevent its use. |
 | Tinder | Defaults to None when tinder is optional, starting at Fire Starting level 3. |
 | Accelerant | The default order is Accelerant, Gunpowder, then Lamp Oil. When all three are excluded, the panel selects **None**. |
 | Research books | Fully read, unread, and partially read books are identified by their reading progress. Unread and partially read books share one category that is excluded by default. |
