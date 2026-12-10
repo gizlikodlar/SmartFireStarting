@@ -3,7 +3,7 @@ using Il2Cpp;
 using MelonLoader;
 using GearList = Il2CppSystem.Collections.Generic.List<Il2Cpp.GearItem>;
 
-[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.1.0", "gizlikodlar")]
+[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.1.1", "gizlikodlar")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 [assembly: MelonOptionalDependencies("ModSettings")]
 [assembly: HarmonyDontPatchAll]
@@ -297,14 +297,14 @@ namespace SmartFireStarting
         private static int FuelPriority(GearItem item)
         {
             int kind = FuelRank(item);
-            return kind == (int)Fuel.Torch && (active.Excluded & Exclusion.Torch) != 0
+            return (active.Excluded & Priorities.FuelExclusion(kind)) != 0
                 ? int.MaxValue : Priorities.Rank(active.Fuel, kind);
         }
 
         private static int FuelRank(GearItem item)
         {
             var research = item.m_ResearchItem;
-            if (research) return research.IsResearchComplete() ? 0 : int.MaxValue;
+            if (research) return (int)(research.IsResearchComplete() ? Fuel.FullyReadResearchBook : Fuel.UnfinishedResearchBook);
             if (item.name?.StartsWith("GEAR_Book", System.StringComparison.Ordinal) == true) return 1;
             return item.name switch
             {
@@ -313,7 +313,7 @@ namespace SmartFireStarting
                 "GEAR_Softwood" => 4,
                 "GEAR_Hardwood" => 5,
                 "GEAR_Torch" => (int)Fuel.Torch,
-                _ => 7
+                _ => (int)Fuel.UnfinishedResearchBook + 1
             };
         }
     }

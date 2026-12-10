@@ -25,28 +25,47 @@ The Test Kit is optional and intended for testing.
 | 5 | Firestriker | Birch Bark (excluded) | Cedar Firewood |
 | 6 | | | Fir Firewood |
 | 7 | | | Torch (excluded) |
+| 8 | | | Unread or partially read research book (excluded) |
 
 **Magnifying Lens** is selected only when there is enough direct sunlight at the current location.
 
 | Selection | Rule |
 | --- | --- |
 | Tinder | Defaults to None when tinder is optional, starting at Fire Starting level 3. |
-| Accelerant | Defaults to None. The editable order is Accelerant, Gunpowder, then Lamp Oil, with all three excluded by default. |
-| Research books | **Unread and partially read research books are never selected automatically.** |
+| Accelerant | The default order is Accelerant, Gunpowder, then Lamp Oil. When all three are excluded, the panel selects **None**. |
+| Research books | Fully read, unread, and partially read books are identified by their reading progress. Unread and partially read books share one category that is excluded by default. |
 
 Fire-starting success chances, duration, experience, and other game mechanics remain unchanged.
 
 ## Priority Editor
 
-With [ModSettings 2.2.6](https://github.com/DigitalzombieTLD/ModSettings/releases/tag/v2.2.6), open **Options → Mod Settings → Smart Fire Starting → Open Editor**. During Survival, press **Esc** to reach Options.
+Install [ModSettings 2.2.6](https://github.com/DigitalzombieTLD/ModSettings/releases/tag/v2.2.6) to use the editor. Without ModSettings, Smart Fire Starting uses the defaults shown above.
 
-![Smart Fire Starting Priority Editor in Survival](docs/images/priority-editor.jpg)
+![Smart Fire Starting Priority Editor showing research book status in Survival](docs/images/priority-editor.jpg)
 
-- Use the arrows to reorder Fire Starter, Tinder, Fuel, and Accelerant. The first usable, included item in each list is picked when the fire panel opens.
-- Check **Exclude** to keep Birch Bark, Torch fuel, or an accelerant out of automatic selection. You can still pick any of them manually when the game allows it.
-- **Reset to Defaults** previews the original order and exclusions. **Confirm** saves your choices for the next fire panel and across restarts. **Cancel** discards the draft.
+### Open the editor
 
-The **Torch** fuel option applies only when the game lists the torch as usable fuel. **Burning Torch** keeps its separate role as a fire starter. Without ModSettings, the mod uses the defaults above.
+| From the main menu | During Survival |
+| --- | --- |
+| 1. Select **Options**. | 1. Press **Esc** to pause, then select **Options**. |
+| 2. Open **Mod Settings** and select **Smart Fire Starting**. | 2. Open **Mod Settings** and select **Smart Fire Starting**. |
+| 3. Click **Open Editor**. | 3. Click **Open Editor**. |
+
+### Set priorities and exclusions
+
+- Click the **up arrow** to move an item one position higher, or the **down arrow** to move it one position lower. Each list is read from top to bottom. The first usable item that is included is selected when the fire panel opens.
+- Check **Exclude** to skip an item during automatic selection. You can still choose it manually in the fire panel if the game allows it. For example, leave Birch Bark excluded to save it for tea, or choose it manually when you need tinder.
+- **Excluded by default** are Birch Bark, Torch fuel, unread or partially read research books, Accelerant, Gunpowder, and Lamp Oil. When all accelerants are excluded, the panel selects **None**. Clear Exclude beside Lamp Oil if you want the mod to consider it automatically.
+- The green **Fully Read** label identifies research books whose reading is complete. The orange **Unread / Partially Read** label covers books with reading left. Clear Exclude on that row if you want those books eligible for automatic fuel selection. Ordinary books have their own row.
+- A **Torch** in the Fuel list is considered only when the game lists it as usable fuel. **Burning Torch** remains a separate Fire Starter entry.
+
+### Save or discard your changes
+
+| Button | What it does |
+| --- | --- |
+| **Reset to Defaults** | Previews the original order and exclusions. Press Confirm to save that preview. |
+| **Confirm** | Saves the displayed settings. They apply the next time you open a fire panel and persist across restarts. |
+| **Cancel** | Discards the draft and keeps your last confirmed settings. |
 
 ## Why These Priorities?
 
@@ -55,7 +74,7 @@ The **Torch** fuel option applies only when the game lists the torch as usable f
 - **Matches before Firestriker.** Use available matches first so the Firestriker lasts longer.
 - **Birch Bark.** Keep birch bark available for brewing Birch Bark Tea. Enable it in the editor if you want it considered as tinder.
 - **Fully read research books.** Finished books are easy to forget in your pack. Once their research is complete, they can serve as fuel.
-- **Unread and partially read research books.** Skip them during automatic selection to preserve the skill gains they still offer.
+- **Unread and partially read research books.** Exclude them by default to preserve the skill gains they still offer.
 - **Fuel priorities.** After books, favor easy-to-find fuel such as sticks and reclaimed wood, keeping more valuable firewood for later.
 - **No accelerant by default.** Leave the slot empty to avoid consuming accelerants accidentally. Clear Exclude for the ones you want selected automatically.
 

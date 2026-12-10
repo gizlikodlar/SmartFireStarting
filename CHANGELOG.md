@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Add green Fully Read and orange Unread / Partially Read labels to the Research Book entries in the Fuel editor.
+- Add a reorderable category for unread and partially read research books. It is excluded from automatic selection by default, with manual selection still available.
+- Use each book's actual reading progress to pick the correct category. Reset to Defaults restores the new exclusion.
+
 ## 1.1.0
 
 - Add an optional Priority Editor with reorderable Fire Starter, Tinder, Fuel, and Accelerant lists and in-game access from Survival Options.

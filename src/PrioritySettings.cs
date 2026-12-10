@@ -28,6 +28,7 @@ namespace SmartFireStarting
         [Name("Fuel5")] public Fuel Fuel5 = Fuel.CedarFirewood;
         [Name("Fuel6")] public Fuel Fuel6 = Fuel.FirFirewood;
         [Name("Fuel7")] public Fuel Fuel7 = Fuel.Torch;
+        [Name("Fuel8")] public Fuel Fuel8 = Fuel.UnfinishedResearchBook;
 
 
         [Name("Accelerant1")] public AccelerantSupply Accelerant1 = AccelerantSupply.Accelerant;
@@ -39,12 +40,13 @@ namespace SmartFireStarting
         [Name("ExcludeGunpowder")] public bool ExcludeGunpowder = true;
         [Name("ExcludeLampOil")] public bool ExcludeLampOil = true;
         [Name("ExcludeTorch")] public bool ExcludeTorch = true;
+        [Name("ExcludeUnfinishedResearchBook")] public bool ExcludeUnfinishedResearchBook = true;
 
         [Name("Reset")] public ResetMode Reset = ResetMode.KeepCurrent;
 
         private static readonly FieldInfo[] Starters = Slots("Starter", 5);
         private static readonly FieldInfo[] Tinders = Slots("Tinder", 5);
-        private static readonly FieldInfo[] Fuels = Slots("Fuel", 7);
+        private static readonly FieldInfo[] Fuels = Slots("Fuel", 8);
 
         private static readonly FieldInfo[] Accelerants = Slots("Accelerant", 3);
 
@@ -68,6 +70,7 @@ namespace SmartFireStarting
             settings.SetFieldVisible(nameof(ExcludeGunpowder), false);
             settings.SetFieldVisible(nameof(ExcludeLampOil), false);
             settings.SetFieldVisible(nameof(ExcludeTorch), false);
+            settings.SetFieldVisible(nameof(ExcludeUnfinishedResearchBook), false);
             settings.AddToModSettings("Smart Fire Starting");
             return settings.Draw;
         }
@@ -154,7 +157,8 @@ namespace SmartFireStarting
             (ExcludeAccelerant ? Exclusion.Accelerant : Exclusion.None) |
             (ExcludeGunpowder ? Exclusion.Gunpowder : Exclusion.None) |
             (ExcludeLampOil ? Exclusion.LampOil : Exclusion.None) |
-            (ExcludeTorch ? Exclusion.Torch : Exclusion.None);
+            (ExcludeTorch ? Exclusion.Torch : Exclusion.None) |
+            (ExcludeUnfinishedResearchBook ? Exclusion.UnfinishedResearchBook : Exclusion.None);
 
         private void WriteExclusions(Exclusion exclusions)
         {
@@ -163,6 +167,7 @@ namespace SmartFireStarting
             ExcludeGunpowder = (exclusions & Exclusion.Gunpowder) != 0;
             ExcludeLampOil = (exclusions & Exclusion.LampOil) != 0;
             ExcludeTorch = (exclusions & Exclusion.Torch) != 0;
+            ExcludeUnfinishedResearchBook = (exclusions & Exclusion.UnfinishedResearchBook) != 0;
         }
 
         private void WriteOrder<T>(FieldInfo[] slots, T[] order)

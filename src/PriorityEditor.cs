@@ -12,10 +12,10 @@ namespace SmartFireStarting
     {
         private static readonly string[] StarterNames = { "Burning Torch", "Magnifying Lens", "Wooden Matches", "Cardboard Matches", "Firestriker" };
         private static readonly string[] TinderNames = { "Tinder Plug", "Newsprint", "Newsprint Roll", "Cat Tail Head", "Birch Bark" };
-        private static readonly string[] FuelNames = { "Fully Read Research Book", "Ordinary Book", "Stick", "Reclaimed Wood", "Cedar Firewood", "Fir Firewood", "Torch" };
+        private static readonly string[] FuelNames = { "Research Book", "Ordinary Book", "Stick", "Reclaimed Wood", "Cedar Firewood", "Fir Firewood", "Torch", "Research Book" };
         private static readonly string[] StarterIds = { "GEAR_Torch", "GEAR_MagnifyingLens", "GEAR_WoodMatches", "GEAR_PackMatches", "GEAR_Firestriker" };
         private static readonly string[] TinderIds = { "GEAR_Tinder", "GEAR_Newsprint", "GEAR_NewsprintRoll", "GEAR_CattailTinder", "GEAR_BarkTinder" };
-        private static readonly string[] FuelIds = { "GEAR_BookFireStarting", "GEAR_BookA", "GEAR_Stick", "GEAR_ReclaimedWoodB", "GEAR_Softwood", "GEAR_Hardwood", "GEAR_Torch" };
+        private static readonly string[] FuelIds = { "GEAR_BookFireStarting", "GEAR_BookA", "GEAR_Stick", "GEAR_ReclaimedWoodB", "GEAR_Softwood", "GEAR_Hardwood", "GEAR_Torch", "GEAR_BookFireStarting" };
 
         private static readonly string[] AccelerantNames = { "Accelerant", "Gunpowder", "Lamp Oil" };
         private static readonly string[] AccelerantIds = { "GEAR_Accelerant", "GEAR_AccelerantGunpowder", "GEAR_LampFuel" };
@@ -85,11 +85,11 @@ namespace SmartFireStarting
             try
             {
                 Fill(new Rect(0, 0, Screen.width, Screen.height), new Color(0, 0, 0, .83f));
-                float scale = Mathf.Min(Screen.width / 1530f, Screen.height / 615f);
+                float scale = Mathf.Min(Screen.width / 1530f, Screen.height / 655f);
                 GUI.matrix = Matrix4x4.TRS(
-                    new Vector3((Screen.width - 1480f * scale) / 2, (Screen.height - 540f * scale) / 2, 0),
+                    new Vector3((Screen.width - 1480f * scale) / 2, (Screen.height - 580f * scale) / 2, 0),
                     Quaternion.identity, new Vector3(scale, scale, 1));
-                Fill(new Rect(0, 0, 1480, 540), new Color(.08f, .11f, .12f, 1));
+                Fill(new Rect(0, 0, 1480, 580), new Color(.08f, .11f, .12f, 1));
                 Text(new Rect(26, 16, 925, 38), "Smart Fire Starting", 26, true);
                 Text(new Rect(27, 59, 1050, 25), "Use the arrows to change which available supplies are selected first.", 15);
 
@@ -97,12 +97,12 @@ namespace SmartFireStarting
                 DrawList(385, "Tinder", Tinders, TinderNames, TinderIds,
                     item => item == (int)Tinder.BirchBark ? Exclusion.BirchBark : Exclusion.None);
                 DrawList(746, "Fuel", Fuels, FuelNames, FuelIds,
-                    item => item == (int)Fuel.Torch ? Exclusion.Torch : Exclusion.None);
+                    Priorities.FuelExclusion, ResearchStatus);
                 DrawList(1107, "Accelerant", Accelerants, AccelerantNames, AccelerantIds, Priorities.AccelerantExclusion);
 
-                if (GUI.Button(new Rect(24, 490, 178, 34), "Reset to Defaults")) PreviewDefaults();
-                if (GUI.Button(new Rect(1216, 490, 112, 34), "Cancel")) cancel();
-                else if (GUI.Button(new Rect(1341, 490, 115, 34), "Confirm")) confirm(this);
+                if (GUI.Button(new Rect(24, 530, 178, 34), "Reset to Defaults")) PreviewDefaults();
+                if (GUI.Button(new Rect(1216, 530, 112, 34), "Cancel")) cancel();
+                else if (GUI.Button(new Rect(1341, 530, 115, 34), "Confirm")) confirm(this);
             }
             finally
             {
@@ -114,7 +114,8 @@ namespace SmartFireStarting
         }
 
         private void DrawList<T>(int x, string title, T[] order, string[] labels, string[] ids,
-            Func<int, Exclusion> exclusionFor = null) where T : struct, Enum
+            Func<int, Exclusion> exclusionFor = null,
+            Func<int, (string Label, Color Color)> statusFor = null) where T : struct, Enum
         {
             if (title != null) Text(new Rect(x + 9, 95, 329, 28), title, 18, true);
             var previousColor = GUI.color;
@@ -130,11 +131,19 @@ namespace SmartFireStarting
                 Text(new Rect(x + 10, y, 23, 43), (row + 1).ToString(), 13);
                 var icon = Icon(ids[item]);
                 if (icon) GUI.DrawTexture(new Rect(x + 35, y + 4, 35, 35), icon, ScaleMode.ScaleToFit);
-                Text(new Rect(x + 77, y, canToggle ? 111 : 191, 43), labels[item], 14);
+                var status = statusFor?.Invoke(item) ?? default;
+                Text(new Rect(x + 77, y, canToggle ? 111 : 191, status.Label == null ? 43 : 22), labels[item], 14);
+                if (status.Label != null)
+                {
+                    var rowColor = GUI.color;
+                    GUI.color = status.Color;
+                    Text(new Rect(x + 77, y + 20, 190, 20), status.Label, 12);
+                    GUI.color = rowColor;
+                }
                 if (canToggle)
                 {
                     GUI.color = previousColor;
-                    if (GUI.Toggle(new Rect(x + 191, y + 8, 76, 26), excluded,
+                    if (GUI.Toggle(new Rect(x + 191, y + (status.Label == null ? 8 : 0), 76, 26), excluded,
                         new GUIContent("Exclude", "Skip this item in automatic selection")) != excluded)
                         Excluded ^= exclusion;
                 }
@@ -152,6 +161,13 @@ namespace SmartFireStarting
             }
             GUI.color = previousColor;
         }
+
+        private static (string Label, Color Color) ResearchStatus(int item) => (Fuel)item switch
+        {
+            Fuel.FullyReadResearchBook => ("Fully Read", new Color(.62f, .86f, .65f)),
+            Fuel.UnfinishedResearchBook => ("Unread / Partially Read", new Color(1f, .68f, .40f)),
+            _ => default
+        };
 
         private Texture Icon(string id)
         {

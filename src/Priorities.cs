@@ -5,11 +5,11 @@ namespace SmartFireStarting
 {
     internal enum Starter { BurningTorch, MagnifyingLens, WoodenMatches, CardboardMatches, Firestriker }
     internal enum Tinder { TinderPlug, Newsprint, NewsprintRoll, CatTailHead, BirchBark }
-    internal enum Fuel { FullyReadResearchBook, OrdinaryBook, Stick, ReclaimedWood, CedarFirewood, FirFirewood, Torch }
+    internal enum Fuel { FullyReadResearchBook, OrdinaryBook, Stick, ReclaimedWood, CedarFirewood, FirFirewood, Torch, UnfinishedResearchBook }
     internal enum AccelerantSupply { Accelerant, Gunpowder, LampOil }
     [Flags]
-    internal enum Exclusion { None = 0, BirchBark = 1, Accelerant = 2, Gunpowder = 4, LampOil = 8, Torch = 16,
-        Defaults = BirchBark | Accelerant | Gunpowder | LampOil | Torch }
+    internal enum Exclusion { None = 0, BirchBark = 1, Accelerant = 2, Gunpowder = 4, LampOil = 8, Torch = 16, UnfinishedResearchBook = 32,
+        Defaults = BirchBark | Accelerant | Gunpowder | LampOil | Torch | UnfinishedResearchBook }
     internal enum ResetMode { KeepCurrent, RestoreDefaults }
 
     internal sealed class Priorities
@@ -29,6 +29,13 @@ namespace SmartFireStarting
             (int)AccelerantSupply.Accelerant => Exclusion.Accelerant,
             (int)AccelerantSupply.Gunpowder => Exclusion.Gunpowder,
             (int)AccelerantSupply.LampOil => Exclusion.LampOil,
+            _ => Exclusion.None
+        };
+
+        internal static Exclusion FuelExclusion(int kind) => kind switch
+        {
+            (int)SmartFireStarting.Fuel.Torch => Exclusion.Torch,
+            (int)SmartFireStarting.Fuel.UnfinishedResearchBook => Exclusion.UnfinishedResearchBook,
             _ => Exclusion.None
         };
 
