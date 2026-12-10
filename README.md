@@ -16,18 +16,16 @@ The Test Kit is optional and intended for testing.
 
 ## Default selection priorities
 
-| ![Priority](docs/badges/priority.svg) | ![Fire Starter](docs/badges/fire-starter.svg) | ![Tinder](docs/badges/tinder.svg) | ![Fuel](docs/badges/fuel.svg) |
-| ---: | --- | --- | --- |
-| 1 | Burning Torch | Tinder Plug | Fully read research book |
-| 2 | Magnifying Lens | Newsprint | Ordinary book |
-| 3 | Wooden Matches | Newsprint Roll | Stick |
-| 4 | Cardboard Matches | Cat Tail Head | Reclaimed Wood |
-| 5 | Firestriker | Birch Bark (excluded) | Cedar Firewood |
-| 6 | | | Fir Firewood |
-| 7 | | | Torch (excluded) |
-| 8 | | | Unread or partially read research book (excluded) |
-
-**Magnifying Lens** is selected only when there is enough direct sunlight at the current location.
+| ![Priority](docs/badges/priority.svg) | ![Fire Starter](docs/badges/fire-starter.svg) | ![Tinder](docs/badges/tinder.svg) | ![Fuel](docs/badges/fuel.svg) | ![Accelerant](docs/badges/accelerant.svg) |
+| ---: | --- | --- | --- | --- |
+| 1 | Burning Torch | Tinder Plug | Fully read research book | Accelerant (excluded) |
+| 2 | Magnifying Lens | Newsprint | Ordinary book | Gunpowder (excluded) |
+| 3 | Wooden Matches | Newsprint Roll | Stick | Lamp Oil (excluded) |
+| 4 | Cardboard Matches | Cat Tail Head | Reclaimed Wood |  |
+| 5 | Firestriker | Birch Bark (excluded) | Cedar Firewood |  |
+| 6 | | | Fir Firewood |  |
+| 7 | | | Torch (excluded) |  |
+| 8 | | | Unread or partially read research book (excluded) |  |
 
 | Selection | Rule |
 | --- | --- |
