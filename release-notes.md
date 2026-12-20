@@ -1,5 +1,10 @@
-The **Fully Read** Research Book row in the Fuel list now has an **Exclude** checkbox. Leave it unchecked to keep the existing priority, or check it to skip finished research books during automatic selection. You can still choose them manually.
+## Improved Fire Starter Priorities
 
-Confirm saves the setting, Cancel discards draft changes, and Reset to Defaults previews the unchecked default.
+- Already-burning red flares and blue marine flares now have their own priorities, immediately after burning torches by default.
+- The Firestriker is now preferred over wooden and cardboard matches.
+- Both flare types can be reordered in the optional ModSettings Priority Editor. The updated default priorities also work without ModSettings.
+- Existing custom priority settings are preserved and extended with the two new flare entries.
 
-Tested in Survival on The Long Dark 2.61 for Steam Windows with MelonLoader 0.7.2. Download **SmartFireStarting.dll** and replace the previous copy in your game's Mods folder.
+Verified in Survival on The Long Dark 2.61 for Steam Windows with MelonLoader 0.7.2, with and without ModSettings.
+
+Download **SmartFireStarting.dll** and replace the previous copy in your game's Mods folder, or update through TLD Mod Manager.

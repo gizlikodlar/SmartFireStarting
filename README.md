@@ -19,16 +19,17 @@ The Test Kit is optional and intended for testing.
 | ![Priority](docs/badges/priority.svg) | ![Fire Starter](docs/badges/fire-starter.svg) | ![Tinder](docs/badges/tinder.svg) | ![Fuel](docs/badges/fuel.svg) | ![Accelerant](docs/badges/accelerant.svg) |
 | ---: | --- | --- | --- | --- |
 | 1 | Burning Torch | Tinder Plug | Fully read research book | Accelerant (excluded) |
-| 2 | Magnifying Lens | Newsprint | Ordinary book | Gunpowder (excluded) |
-| 3 | Wooden Matches | Newsprint Roll | Stick | Lamp Oil (excluded) |
-| 4 | Cardboard Matches | Cat Tail Head | Reclaimed Wood |  |
+| 2 | Burning Flare (red) | Newsprint | Ordinary book | Gunpowder (excluded) |
+| 3 | Burning Marine Flare (blue) | Newsprint Roll | Stick | Lamp Oil (excluded) |
+| 4 | Magnifying Lens | Cat Tail Head | Reclaimed Wood |  |
 | 5 | Firestriker | Birch Bark (excluded) | Cedar Firewood |  |
-| 6 | | | Fir Firewood |  |
-| 7 | | | Torch (excluded) |  |
+| 6 | Wooden Matches | | Fir Firewood |  |
+| 7 | Cardboard Matches | | Torch (excluded) |  |
 | 8 | | | Unread or partially read research book (excluded) |  |
 
 | Selection | Rule |
 | --- | --- |
+| Burning Torch and Flares | Only already-burning torches, red flares, and blue marine flares are eligible for automatic selection. |
 | Magnifying Lens | Automatically selected only when there is sufficient direct sunlight and the current location allows its use. Skipped at night, indoors, or when weather conditions prevent its use. |
 | Tinder | Defaults to None when tinder is optional, starting at Fire Starting level 3. |
 | Accelerant | The default order is Accelerant, Gunpowder, then Lamp Oil. When all three are excluded, the panel selects **None**. |
@@ -72,9 +73,9 @@ Fire-starting success chances, duration, experience, and other game mechanics re
 
 ## Why These Priorities?
 
-- **Burning Torch.** Use a torch that's already lit and save a match.
+- **Burning Torch and Flares.** Use a torch, red flare, or blue marine flare that's already burning and save a fresh starter.
 - **Magnifying Lens.** When there's enough direct sunlight, the lens starts a fire without using up a finite starter.
-- **Matches before Firestriker.** Use available matches first so the Firestriker lasts longer.
+- **Firestriker before Matches.** Use an available firestriker before spending wooden or cardboard matches.
 - **Birch Bark.** Keep birch bark available for brewing Birch Bark Tea. Enable it in the editor if you want it considered as tinder.
 - **Fully read research books.** Finished books are easy to forget in your pack. Once their research is complete, they can serve as fuel.
 - **Unread and partially read research books.** Exclude them by default to preserve the skill gains they still offer.

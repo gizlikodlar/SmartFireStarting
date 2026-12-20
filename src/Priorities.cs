@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace SmartFireStarting
 {
-    internal enum Starter { BurningTorch, MagnifyingLens, WoodenMatches, CardboardMatches, Firestriker }
+    internal enum Starter { BurningTorch, MagnifyingLens, WoodenMatches, CardboardMatches, Firestriker, BurningFlare, BurningMarineFlare }
     internal enum Tinder { TinderPlug, Newsprint, NewsprintRoll, CatTailHead, BirchBark }
     internal enum Fuel { FullyReadResearchBook, OrdinaryBook, Stick, ReclaimedWood, CedarFirewood, FirFirewood, Torch, UnfinishedResearchBook }
     internal enum AccelerantSupply { Accelerant, Gunpowder, LampOil }
@@ -15,8 +15,14 @@ namespace SmartFireStarting
     internal sealed class Priorities
     {
         internal static readonly Priorities Default = new(
-            Enum.GetValues<Starter>(), Enum.GetValues<Tinder>(), Enum.GetValues<Fuel>(), Enum.GetValues<AccelerantSupply>(), Exclusion.Defaults);
+            DefaultStarterOrder(), Enum.GetValues<Tinder>(), Enum.GetValues<Fuel>(), Enum.GetValues<AccelerantSupply>(), Exclusion.Defaults);
         internal static Priorities Confirmed { get; set; } = Default;
+
+        internal static Starter[] DefaultStarterOrder() => new[]
+        {
+            Starter.BurningTorch, Starter.BurningFlare, Starter.BurningMarineFlare,
+            Starter.MagnifyingLens, Starter.Firestriker, Starter.WoodenMatches, Starter.CardboardMatches
+        };
 
         internal readonly int[] Starters;
         internal readonly int[] Tinder;

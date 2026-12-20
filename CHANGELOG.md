@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3
+
+- Prioritize burning red flares and blue marine flares alongside burning torches, with separate reorderable entries in the Fire Starter editor.
+- Select the Firestriker before wooden and cardboard matches by default.
+- Apply the new priorities without ModSettings and migrate existing priority settings safely.
+
 ## 1.1.2
 
 - Add an optional Exclude checkbox for fully read research books. It starts unchecked, and manual selection remains available when checked.

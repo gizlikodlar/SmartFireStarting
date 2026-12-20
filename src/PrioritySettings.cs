@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using ModSettings;
@@ -11,9 +12,12 @@ namespace SmartFireStarting
     {
         [Name("Starter1")] public Starter Starter1 = Starter.BurningTorch;
         [Name("Starter2")] public Starter Starter2 = Starter.MagnifyingLens;
-        [Name("Starter3")] public Starter Starter3 = Starter.WoodenMatches;
-        [Name("Starter4")] public Starter Starter4 = Starter.CardboardMatches;
-        [Name("Starter5")] public Starter Starter5 = Starter.Firestriker;
+        [Name("Starter3")] public Starter Starter3 = Starter.Firestriker;
+        [Name("Starter4")] public Starter Starter4 = Starter.WoodenMatches;
+        [Name("Starter5")] public Starter Starter5 = Starter.CardboardMatches;
+        // Missing slots identify configurations saved before flares were supported.
+        [Name("Starter6")] public Starter Starter6 = (Starter)(-1);
+        [Name("Starter7")] public Starter Starter7 = (Starter)(-1);
 
         [Name("Tinder1")] public Tinder Tinder1 = Tinder.TinderPlug;
         [Name("Tinder2")] public Tinder Tinder2 = Tinder.Newsprint;
@@ -46,7 +50,7 @@ namespace SmartFireStarting
 
         [Name("ExcludeFullyReadResearchBook")] public bool ExcludeFullyReadResearchBook = false;
 
-        private static readonly FieldInfo[] Starters = Slots("Starter", 5);
+        private static readonly FieldInfo[] Starters = Slots("Starter", 7);
         private static readonly FieldInfo[] Tinders = Slots("Tinder", 5);
         private static readonly FieldInfo[] Fuels = Slots("Fuel", 8);
 
@@ -82,7 +86,7 @@ namespace SmartFireStarting
         {
             if (editor != null) return;
             editor = new PriorityEditor(
-                ReadOrder<Starter>(Starters, false),
+                ReadStarterOrder(false),
                 ReadOrder<Tinder>(Tinders, false),
                 ReadOrder<Fuel>(Fuels, false),
                 ReadOrder<AccelerantSupply>(Accelerants, false),
@@ -146,7 +150,7 @@ namespace SmartFireStarting
         private void LoadConfirmed()
         {
             bool reset = Reset == ResetMode.RestoreDefaults;
-            var starters = ReadOrder<Starter>(Starters, reset);
+            var starters = ReadStarterOrder(reset);
             var tinder = ReadOrder<Tinder>(Tinders, reset);
             var fuel = ReadOrder<Fuel>(Fuels, reset);
             var accelerants = ReadOrder<AccelerantSupply>(Accelerants, reset);
@@ -178,6 +182,42 @@ namespace SmartFireStarting
         private void WriteOrder<T>(FieldInfo[] slots, T[] order)
         {
             for (int i = 0; i < slots.Length; i++) slots[i].SetValue(this, order[i]);
+        }
+
+        private Starter[] ReadStarterOrder(bool reset)
+        {
+            if (reset)
+            {
+                var defaults = Priorities.DefaultStarterOrder();
+                WriteOrder(Starters, defaults);
+                return defaults;
+            }
+
+            bool legacy = Starter6 == (Starter)(-1) && Starter7 == (Starter)(-1);
+            var order = ReadOrder<Starter>(Starters, false);
+            if (!legacy) return order;
+
+            // Preserve the existing five priorities and insert the new lit
+            // sources immediately after the player's burning-torch priority.
+            var migrated = new List<Starter>(order);
+            migrated.Remove(Starter.BurningFlare);
+            migrated.Remove(Starter.BurningMarineFlare);
+            // Apply the revised defaults to installations still using the old
+            // default order. Explicitly reordered priorities keep their order.
+            if (migrated[0] == Starter.BurningTorch && migrated[1] == Starter.MagnifyingLens &&
+                migrated[2] == Starter.WoodenMatches && migrated[3] == Starter.CardboardMatches &&
+                migrated[4] == Starter.Firestriker)
+            {
+                order = Priorities.DefaultStarterOrder();
+                WriteOrder(Starters, order);
+                return order;
+            }
+            int insertion = migrated.IndexOf(Starter.BurningTorch) + 1;
+            migrated.Insert(insertion, Starter.BurningFlare);
+            migrated.Insert(insertion + 1, Starter.BurningMarineFlare);
+            order = migrated.ToArray();
+            WriteOrder(Starters, order);
+            return order;
         }
 
         private T[] ReadOrder<T>(FieldInfo[] slots, bool reset) where T : struct, Enum

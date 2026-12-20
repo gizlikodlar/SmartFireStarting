@@ -3,7 +3,7 @@ using Il2Cpp;
 using MelonLoader;
 using GearList = Il2CppSystem.Collections.Generic.List<Il2Cpp.GearItem>;
 
-[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.1.2", "gizlikodlar")]
+[assembly: MelonInfo(typeof(SmartFireStarting.SmartFireMod), "Smart Fire Starting", "1.1.3", "gizlikodlar")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 [assembly: MelonOptionalDependencies("ModSettings")]
 [assembly: HarmonyDontPatchAll]
@@ -126,7 +126,10 @@ namespace SmartFireStarting
             var fuelRow = panel.m_SelectFuel;
             var accelerantRow = panel.m_SelectAccelerant;
 
-            int starterIndex = Resolve(starters, previous?.Starter ?? default, () => BestStarterIndex(panel), allowEmpty: true);
+            var previousStarter = previous?.Starter ?? default;
+            if (previousStarter.Item && StarterRank(panel, previousStarter.Item) == int.MaxValue)
+                previousStarter = default;
+            int starterIndex = Resolve(starters, previousStarter, () => BestStarterIndex(panel), allowEmpty: true);
             var fireSkill = GameManager.GetSkillFireStarting();
             int tinderIndex = Resolve(tinder, previous?.Tinder ?? default, () =>
                 fireSkill && !fireSkill.TinderRequired()
@@ -219,7 +222,7 @@ namespace SmartFireStarting
             var items = panel.m_StarterList;
             var player = GameManager.GetPlayerManagerComponent();
             var held = player ? player.m_ItemInHands : null;
-            if (!held || !held.m_TorchItem || !held.m_TorchItem.IsBurning() ||
+            if (!held || !IsBurningStarter(held) ||
                 !held.m_FireStarterItem || held.IsWornOut() ||
                 !Panel_FireStart.FilterItem(held, FireStartMaterialType.FireStarter))
                 return BestIndex(panel, items, FireStartMaterialType.FireStarter);
@@ -233,26 +236,42 @@ namespace SmartFireStarting
                 items.Add(held);
             }
             int best = BestIndex(panel, items, FireStartMaterialType.FireStarter);
-            return Priorities.Rank(active.Starters, StarterRank(panel, items[best])) == active.Starters[(int)Starter.BurningTorch]
+            return best >= 0 && items[best] && StarterRank(panel, items[best]) == StarterRank(panel, held)
                 ? heldIndex : best;
         }
 
+        private static bool IsBurningStarter(GearItem item) =>
+            (item.m_TorchItem && item.m_TorchItem.IsBurning()) ||
+            (item.m_FlareItem && item.m_FlareItem.IsBurning());
+
         private static int StarterRank(Panel_FireStart panel, GearItem item)
         {
+            var flare = item.m_FlareItem;
+            if (flare)
+            {
+                if (!flare.IsBurning()) return int.MaxValue;
+                return item.name switch
+                {
+                    "GEAR_FlareA" => (int)Starter.BurningFlare,
+                    "GEAR_BlueFlare" => (int)Starter.BurningMarineFlare,
+                    _ => active.Starters.Length
+                };
+            }
+
             var torch = item.m_TorchItem;
-            if (torch) return torch.IsBurning() ? 0 : int.MaxValue;
+            if (torch) return torch.IsBurning() ? (int)Starter.BurningTorch : int.MaxValue;
 
             var starter = item.m_FireStarterItem;
             if (starter && starter.m_RequiresSunLight)
-                return panel.HasDirectSunlight() ? 1 : int.MaxValue;
+                return panel.HasDirectSunlight() ? (int)Starter.MagnifyingLens : int.MaxValue;
 
             return item.name switch
             {
-                "GEAR_MagnifyingLens" or "GEAR_MagnifyingGlass" => panel.HasDirectSunlight() ? 1 : int.MaxValue,
-                "GEAR_WoodMatches" or "GEAR_Matches" => 2,
-                "GEAR_MatchesCardboard" or "GEAR_CardboardMatches" or "GEAR_PackMatches" => 3,
-                "GEAR_Firestriker" => 4,
-                _ => 5
+                "GEAR_MagnifyingLens" or "GEAR_MagnifyingGlass" => panel.HasDirectSunlight() ? (int)Starter.MagnifyingLens : int.MaxValue,
+                "GEAR_WoodMatches" or "GEAR_Matches" => (int)Starter.WoodenMatches,
+                "GEAR_MatchesCardboard" or "GEAR_CardboardMatches" or "GEAR_PackMatches" => (int)Starter.CardboardMatches,
+                "GEAR_Firestriker" => (int)Starter.Firestriker,
+                _ => active.Starters.Length
             };
         }
 

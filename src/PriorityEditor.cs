@@ -10,10 +10,10 @@ namespace SmartFireStarting
 {
     internal sealed class PriorityEditor : IDisposable
     {
-        private static readonly string[] StarterNames = { "Burning Torch", "Magnifying Lens", "Wooden Matches", "Cardboard Matches", "Firestriker" };
+        private static readonly string[] StarterNames = { "Burning Torch", "Magnifying Lens", "Wooden Matches", "Cardboard Matches", "Firestriker", "Burning Flare", "Burning Marine Flare" };
         private static readonly string[] TinderNames = { "Tinder Plug", "Newsprint", "Newsprint Roll", "Cat Tail Head", "Birch Bark" };
         private static readonly string[] FuelNames = { "Research Book", "Ordinary Book", "Stick", "Reclaimed Wood", "Cedar Firewood", "Fir Firewood", "Torch", "Research Book" };
-        private static readonly string[] StarterIds = { "GEAR_Torch", "GEAR_MagnifyingLens", "GEAR_WoodMatches", "GEAR_PackMatches", "GEAR_Firestriker" };
+        private static readonly string[] StarterIds = { "GEAR_Torch", "GEAR_MagnifyingLens", "GEAR_WoodMatches", "GEAR_PackMatches", "GEAR_Firestriker", "GEAR_FlareA", "GEAR_BlueFlare" };
         private static readonly string[] TinderIds = { "GEAR_Tinder", "GEAR_Newsprint", "GEAR_NewsprintRoll", "GEAR_CattailTinder", "GEAR_BarkTinder" };
         private static readonly string[] FuelIds = { "GEAR_BookFireStarting", "GEAR_BookA", "GEAR_Stick", "GEAR_ReclaimedWoodB", "GEAR_Softwood", "GEAR_Hardwood", "GEAR_Torch", "GEAR_BookFireStarting" };
 
@@ -61,7 +61,7 @@ namespace SmartFireStarting
 
         internal void PreviewDefaults()
         {
-            Starters = Enum.GetValues<Starter>();
+            Starters = Priorities.DefaultStarterOrder();
             Tinders = Enum.GetValues<Tinder>();
             Fuels = Enum.GetValues<Fuel>();
             Accelerants = Enum.GetValues<AccelerantSupply>();
